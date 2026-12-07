@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>盲文并击键盘确认</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-text">
+      <h1>盲文并击键盘确认</h1>
+      <p class="sub">开课前确认教室键盘能并击哪些键：六个点各填<b>原键</b>与<b>备用键</b>（十二个键须互不相同且都是字母键），再填本课用到的点组，按引导逐组试按，找出换键最少且证据充分的摆法。</p>
+    </div>
+    <div class="top-actions">
+      <span id="connDot" class="conn-dot" title="与网页服务的连接状态" aria-label="连接状态"></span>
+      <button id="clearEvidenceBtn" class="btn btn-ghost" type="button">清空试按记录</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="configCard" aria-labelledby="configTitle">
+      <h2 id="configTitle"><span class="step-no">1</span>配置键位与本课点组</h2>
+      <form id="configForm" novalidate>
+        <div class="key-grid" id="dotRows"><!-- 六个点的原键/备用键行由 app.js 渲染 --></div>
+
+        <div class="groups-editor">
+          <div class="groups-head">
+            <h3>本课会用到的点组</h3>
+            <button type="button" id="addGroupBtn" class="btn btn-small">＋ 添加点组</button>
+          </div>
+          <div id="groupRows"></div>
+          <p class="hint">每个点组勾选它包含的点（盲文点号 1–6）。例如只勾“1、2”就是点组 <code>12</code>。点组不能重复、不能为空。</p>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">保存配置并开始</button>
+          <span id="configMsg" class="form-msg" role="alert" aria-live="polite"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="card round-card" id="roundCard" aria-labelledby="roundTitle">
+      <h2 id="roundTitle"><span class="step-no">2</span>本轮试按</h2>
+      <div id="targetPanel" class="target-panel"></div>
+
+      <div id="livePanel" class="live-panel" hidden>
+        <div class="live-row">
+          <span class="live-label">当前按住：</span>
+          <span id="liveHeld" class="live-held"></span>
+        </div>
+        <div class="live-row"><span id="liveChord" class="live-status"></span></div>
+        <div class="live-row"><span id="liveExtra" class="live-status"></span></div>
+      </div>
+
+      <div id="resultBanner" class="result-banner" aria-live="polite"></div>
+
+      <div class="round-actions">
+        <button id="startBtn" class="btn btn-primary btn-lg" type="button">开始试按</button>
+        <button id="endBtn" class="btn btn-danger btn-lg" type="button" disabled>结束本轮</button>
+      </div>
+      <p class="hint">操作节奏：点<b>开始试按</b> → 按提示把指定键<b>同时按住并击</b>（至少出现过全部键同按）→ 松手 → 点<b>结束本轮</b>。判定条件：指定键曾全部同时按住，且整轮没有收到任何多余键。<b>窗口失焦或页面被隐藏，本轮立即作废。</b></p>
+    </section>
+
+    <section class="card" id="recommendCard" aria-labelledby="recTitle">
+      <h2 id="recTitle"><span class="step-no">3</span>推荐摆法与证据</h2>
+      <div id="recommendPanel"></div>
+    </section>
+
+    <section class="card" aria-labelledby="matrixTitle">
+      <h2 id="matrixTitle">全部 64 种摆法与点组证据
+        <span class="muted small">（点表格中的状态格，可把“该摆法 × 该点组”设为本轮目标）</span>
+      </h2>
+      <div id="matrixWrap" class="matrix-wrap"></div>
+    </section>
+
+    <section class="card" aria-labelledby="historyTitle">
+      <h2 id="historyTitle">试按记录
+        <span class="muted small">（同一组实体键只认最近一次有效试按；失焦作废的轮次不计入证据）</span>
+      </h2>
+      <div id="historyPanel"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>纯 Python 标准库服务 · 浏览器采集物理键位（KeyboardEvent.code）· Docker Compose 启动</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

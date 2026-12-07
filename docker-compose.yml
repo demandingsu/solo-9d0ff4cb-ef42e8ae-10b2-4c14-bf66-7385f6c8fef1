@@ -1,0 +1,14 @@
+services:
+  braille-chord-check:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: braille-chord-check:latest
+    container_name: braille-chord-check
+    ports:
+      # 宿主机端口:容器端口；如 8000 被占用可改成 "8010:8000"
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8000"
